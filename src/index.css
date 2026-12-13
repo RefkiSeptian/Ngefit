@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  /* latar berwarna lembut supaya efek kaca terlihat */
+  body {
+    background-color: #E8E8E6;
+    background-image:
+      radial-gradient(38rem 30rem at 8% 12%, rgba(247, 217, 62, 0.75), transparent 70%),
+      radial-gradient(34rem 28rem at 92% 8%, rgba(233, 184, 196, 0.65), transparent 70%),
+      radial-gradient(40rem 32rem at 78% 88%, rgba(165, 185, 205, 0.75), transparent 70%),
+      radial-gradient(36rem 30rem at 18% 92%, rgba(222, 200, 168, 0.85), transparent 70%);
+    background-attachment: fixed;
+  }
+  input, select, button { font: inherit; }
+  :focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
+}
+
+@layer components {
+  /* glassmorphism: putih tembus + blur latar + tepi putih tipis */
+  .kaca { @apply bg-white/50 backdrop-blur-2xl border border-white/70 shadow-[0_10px_40px_-12px_rgba(20,20,20,0.18)]; }
+  .kaca-pekat { @apply bg-white/85 backdrop-blur-2xl border border-white/80 shadow-[0_20px_60px_-20px_rgba(20,20,20,0.35)]; }
+  .kaca-kecil { @apply bg-white/60 backdrop-blur-md border border-white/70 shadow-sm; }
+  .kartu { @apply kaca rounded-3xl p-5; }
+  .label-kecil { @apply text-xs font-medium text-redup; }
+  .angka { font-variant-numeric: tabular-nums; @apply text-sm font-semibold; }
+  .pil-isian { @apply bg-black/[0.05] rounded-full px-3 py-1.5; }
+  .tombol-utama { @apply bg-aksen text-tinta font-semibold text-sm rounded-full px-5 py-3 transition hover:brightness-95 active:scale-[.98] disabled:opacity-40 disabled:pointer-events-none; }
+  .tombol-garis { @apply border border-black/10 bg-white/70 text-tinta font-semibold text-sm rounded-full px-4 py-2 transition hover:bg-isian; }
+  .tombol-ikon { @apply kaca-kecil w-10 h-10 rounded-full grid place-items-center text-tinta transition hover:bg-white/85; }
+  .input-ukuran { @apply w-full bg-white/75 border border-black/5 rounded-full px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-tinta/80; font-variant-numeric: tabular-nums; }
+  .chip { @apply rounded-full px-3.5 py-2 text-sm font-medium border border-black/10 bg-white/70 transition hover:bg-white; }
+  .chip-aktif { @apply bg-tinta text-white border-tinta hover:bg-tinta; }
+  .status-pil { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap; }
+}
+
+/* scrollbar tipis & membulat, menyatu dengan kaca */
+.gulir { scrollbar-width: thin; scrollbar-color: rgba(20, 20, 20, 0.22) transparent; }
+.gulir::-webkit-scrollbar { width: 6px; height: 6px; }
+.gulir::-webkit-scrollbar-track { background: transparent; }
+.gulir::-webkit-scrollbar-thumb { background: rgba(20, 20, 20, 0.2); border-radius: 999px; }
+.gulir::-webkit-scrollbar-thumb:hover { background: rgba(20, 20, 20, 0.35); }
+.gulir::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.muncul { animation: muncul .18s ease-out; }
+@keyframes muncul { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+.geser-masuk { animation: geser .22s ease-out; }
+@keyframes geser { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
